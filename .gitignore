@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.keys.env
+data/spend-ledger.json
+data/*.tmp
+output/
+*.log
