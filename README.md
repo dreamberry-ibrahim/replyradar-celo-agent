@@ -45,10 +45,12 @@ and the owner's spend on this entry is **$0**.
   (`0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`); see `docs/EVIDENCE.md` for the
   agentId and registration tx. The registration file is `agent.json` in this repo.
 - **ERC-8021:** every transaction the agent's owner sends carries the hackathon
-  attribution tag, derived from this repo's slug per
+  attribution tag **issued by Loops House for this project:
+  `celo_5db491bd6a7a`**, appended to the calldata by `scripts/register-8004.ts`.
+  (Note: the repo-slug derivation in
   [celo-org/attribution-tags](https://github.com/celo-org/attribution-tags)
-  (`codeFromRepo("dreamberry-ibrahim/replyradar-celo-agent")` = `celo_aa59e48dca2f`),
-  appended to the calldata by `scripts/register-8004.ts`. x402 payments carry
+  gives a different value for this slug, so the script treats the Loops-issued
+  tag as canonical and refuses to send on any mismatch.) x402 payments carry
   attribution through the registered PayTo/wallet instead, per the event FAQ.
 - **No Self Agent ID** was created: it is required only in Track 3, which this entry
   deliberately does not enter.

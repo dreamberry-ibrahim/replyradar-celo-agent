@@ -13,16 +13,20 @@ import {
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { celo } from "viem/chains";
-import { codeFromRepo, toDataSuffix } from "@celo/attribution-tags";
+import { toDataSuffix } from "@celo/attribution-tags";
 
 /**
  * Register ReplyRadar on the ERC-8004 Identity Registry (Celo mainnet),
  * with the hackathon's ERC-8021 attribution tag appended to the calldata.
  *
- * The tag is derived from the GitHub repo slug by the Celo Builders platform
- * (see celo-org/attribution-tags BUILDERS.md): codeFromRepo reproduces it.
- * We still cross-check against ATTRIBUTION_TAG from the environment / the
- * value Loops House shows after registration, and refuse to send on mismatch.
+ * AUTHORITATIVE TAG: the value Loops House actually issued for this project
+ * at registration is `celo_5db491bd6a7a` (read off the saved Loops project
+ * draft, 2026-12-05). NOTE: the repo-slug derivation in
+ * celo-org/attribution-tags (`codeFromRepo("dreamberry-ibrahim/replyradar-celo-agent")`
+ * = `celo_aa59e48dca2f`) does NOT reproduce the Loops-issued value, so the
+ * earlier guard — which treated the repo-derived value as canonical — was
+ * wrong and has been replaced: the Loops-issued tag below is canonical, and
+ * an ATTRIBUTION_TAG env value that disagrees with it refuses the send.
  *
  * Usage:
  *   npm run register-8004              → register(agentURI), prints agentId
@@ -79,16 +83,18 @@ function loadPrivateKey(): Hex {
   throw new Error("CELO_AGENT_PRIVATE_KEY not set and no ../.keys.env found");
 }
 
+/** The tag Loops House issued for this project (see header note). Canonical. */
+const LOOPS_ISSUED_TAG = "celo_5db491bd6a7a";
+
 function resolveTag(): string {
-  const derived = codeFromRepo(REPO_SLUG);
   const fromEnv = process.env.ATTRIBUTION_TAG;
-  if (fromEnv && fromEnv !== derived) {
+  if (fromEnv && fromEnv !== LOOPS_ISSUED_TAG) {
     throw new Error(
-      `ATTRIBUTION_TAG (${fromEnv}) does not match the repo-derived tag (${derived}). ` +
-        `Check the tag Loops House shows for this repo before sending anything.`,
+      `ATTRIBUTION_TAG (${fromEnv}) does not match the Loops-issued tag (${LOOPS_ISSUED_TAG}). ` +
+        `The tag Loops House shows for this project is authoritative — fix the env before sending anything.`,
     );
   }
-  return fromEnv ?? derived;
+  return fromEnv ?? LOOPS_ISSUED_TAG;
 }
 
 async function main(): Promise<void> {

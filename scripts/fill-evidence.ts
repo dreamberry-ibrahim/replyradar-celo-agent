@@ -51,7 +51,7 @@ function main(): void {
     lines.push(`- Registration tx: https://celoscan.io/tx/${reg.registrationTx}`);
     lines.push(`- Owner / registrar EOA: ${reg.owner}`);
     lines.push(`- agentURI: ${reg.agentURI}`);
-    lines.push(`- ERC-8021 attribution tag: \`${reg.attributionTag}\` (appended to the registration calldata; derived from the repo slug per celo-org/attribution-tags)`);
+    lines.push(`- ERC-8021 attribution tag: \`${reg.attributionTag}\` (appended to the registration calldata; issued by Loops House for this project at registration)`);
     lines.push(`- Registered at: ${reg.registeredAt}`);
   } else {
     lines.push(`- PENDING — run \`npm run register-8004\` after the CELO faucet claim lands.`);
